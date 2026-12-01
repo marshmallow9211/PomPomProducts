@@ -1,158 +1,70 @@
-:root {
-    color-scheme: light dark;
-}
-body {
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    background-color: light-dark(rgb(239, 255, 237), rgb(0, 29, 0));
-}
-.center {
-    display:flex;
-    align-items: top;
-}
-h1 {
-    margin-top: 5vh;
-    color: light-dark(rgb(9, 47, 0), rgb(108, 255, 110));
-    text-align: center;
-}
-div.tree_img {
-    margin-left: 2%;
-    margin-right: 2%;
-    position: relative;
-    z-index: 10;
-}
-img.tree_img {
-    width: calc(100% - 4%);
-    aspect-ratio: 1;
-}
-div.center_conditional {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8%;
-}
-p.conditional_caption {
-    font-size: 1.5em;
-}
-p.conditional_product_title {
-    font-size: 1.5em;
-}
-p.conditional_caption_small {
-    font-size: 1em;
-}
-
-div.caption {
-    width: 96%;
-    margin-left: 2%;
-    margin-right: 2%;
-    position: relative;
-    z-index: 10;
-}
-.one {
-    order: 1;
-}
-.two {
-    order: 2;
-}
-@media only screen and (min-width: 800px) {
-    img.tree_img {
-        width: calc(100% / 3);
-    }
-    div.center_conditional {
-        flex-direction: row;
-        text-align: center;
-        justify-content: center;
-    }
-    div.caption {
-        margin-left: 5%;
-        margin-right: 7%;
-    }
-    p.conditional_caption {
-        font-size: 2em;
-    }
-    p.conditional_caption_small {
-        font-size: calc(1.5em * 10%);
-    }
-    p.conditional_product_title {
-        font-size: calc(2em * 10%);
-    }
-    .one {
-        order: 0;
-    }
-    .two {
-        order: 0;
-    }
-}
-svg.seperator {
-    width: 100%;
-    height: 8px;
-    border-radius: 1px;
-}
-div.seperator {
-    height: 4vh;
-    width: 96%;
-    padding-right: 2%;
-    padding-left: 2%;
-    display: flex;
-    align-items: center;
-}
-line.seperator {
-    stroke: light-dark(rgb(66, 66, 66), rgb(167, 167, 167));
-    stroke-width: 4;
-}
-.reveal_from_left {
-    opacity: 0;
-    transform: translateX(-40%);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.reveal_from_left.active {
-    opacity: 1;
-    transform: translateX(0);
-}
-.reveal_from_right {
-    opacity: 0;
-    transform: translateX(40%);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.reveal_from_right.active {
-    opacity: 1;
-    transform: translateX(0);
-}
-p.caption {
-    text-align: center;
-}
-
-nav {
-    text-align: center;
-    margin-top: 0%;
-    margin-bottom: 2%;
-    position: fixed;
-    top: 0px;
-    left: 0px;
-    width: 100%;
-    z-index: 9998;
-}
-.nav_bar {
-    background-color: light-dark(rgb(182, 255, 175), rgb(7, 80, 0));
-    box-shadow:
-        0 4px 6px -1px rgba(0, 0, 0, 0.1),
-        0 2px 4px -2px rgba(0, 0, 0, 0.08);
-    z-index: 9999;
-}
-.nav_button {
-    background-color: inherit;
-    border: none;
-    cursor: pointer;
-    padding-top: 1vh;
-    padding-bottom: 1vh;
-    gap: 2%;
-    height: 100%;
-    transition: background-color 0.3s ease-in-out;
-    color: light-dark(rgb(5, 28, 0), rgb(215, 255, 216));
-}
-.nav_button:hover {
-    background-color: light-dark(rgb(157, 222, 151), rgb(5, 63, 0));
-}
-.product_title {
-    font-size: large;
-    text-align: center;
-}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../style.css">
+        <link rel="icon" type="image/x-icon" href="../images/icon.png">
+        <title>Products</title>
+        <script src="../scroll_content.js"></script>
+    </head>
+    <body>
+        <nav>
+            <div class="nav_bar">
+                <a href="../"><button class="nav_button">
+                    Home
+                </button></a>
+                <a href="../our-story/"><button class="nav_button">
+                    Our Story
+                </button></a>
+            </div>
+        </nav>
+        <h1>Our Products</h1>
+        <br>
+        
+        <br>
+        <div class="center_conditional">
+            <img src="../images/brussel_sprout.jpg" width="40%" class="tree_img one reveal_from_left">
+            <div class="caption reveal_from_right two">
+                <p class="conditional_product_title">Handcrafted Pom Pom Brussel Sprouts</p>
+                <p class="conditional_caption_small">The no. 1 best seller was the brainchild of Shanet and Rob after discovering a pom-pom kit maker down the back of their sofa! What started off as an afternoon curiosity quickly spiralled into knitted green vegetables… the rest is history!</p>
+            </div>
+        </div>
+        <div class="seperator">
+            <svg width="3000" height="2" class="seperator">
+                <line x1="0" y1="0" x2="3000" y2="0" class="seperator"/>
+            </svg>
+        </div>
+        <div class="center_conditional">
+            <div class="caption reveal_from_left two">
+                <p class="conditional_product_title">Handcrafted Pom Pom Christmas Puddings</p>
+                <p class="conditional_caption_small">The Christmas pudding became an ode to Poundland as the distinct shimmery berry was purchased from the budget shop on the day it went into administration. The design also helped Daft Crafts after overwhelming demand saw their stocks of googley eyes run out due to people’s insatiable appetite to be stared at by small, knitted sprouts.</p>
+            </div>
+            <img src="../images/christmas_pudding.jpg" width="40%" class="tree_img reveal_from_right one">
+        </div>
+        <div class="seperator">
+            <svg width="3000" height="2" class="seperator">
+                <line x1="0" y1="0" x2="3000" y2="0" class="seperator"/>
+            </svg>
+        </div>
+        <div class="center_conditional">
+            <img src="../images/snowman.jpeg" width="40%" class="tree_img reveal_from_left one">
+            <div class="caption reveal_from_right two">
+                <p class="conditional_product_title">Handcrafted Snow Peeps&trade;</p>
+                <p class="conditional_caption_small">Melt your heart with this cool collection of snow peeps. With cashmere equivalent scarves, they know how to style a room and will elevate your Christmas by design. With all the traditional features of a typical snowman but with more sparkle and better taste in music.</p>
+            </div>
+        </div>
+        <div class="seperator">
+            <svg width="3000" height="2" class="seperator">
+                <line x1="0" y1="0" x2="3000" y2="0" class="seperator"/>
+            </svg>
+        </div>
+        <div class="center_conditional">
+            <div class="caption reveal_from_left two">
+                <p class="conditional_product_title">Handcrafted Christmas Cards</p>
+                <p class="conditional_caption_small">Shanet took inspiration from some well-worn festive place mats. Not wanting to discard them, they quickly became the centre piece for this classic, sophisticated design. Originally planning a set of cards, it was agreed after extensive market profiling that no other card this season could improve on the perfection seen here.</p>
+            </div>
+            <img src="../images/christmas_card.jpg" width="40%" class="tree_img reveal_from_right one">
+        </div>
+    </body>
+</html>
