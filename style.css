@@ -13,6 +13,7 @@ h1 {
     margin-top: 5vh;
     color: light-dark(rgb(9, 47, 0), rgb(108, 255, 110));
     text-align: center;
+    font-size: 400%;
 }
 div.tree_img {
     margin-left: 2%;
@@ -22,7 +23,7 @@ div.tree_img {
 }
 img.tree_img {
     width: calc(100% - 4%);
-    aspect-ratio: 1;
+    
 }
 div.center_conditional {
     display: flex;
@@ -39,7 +40,9 @@ p.conditional_product_title {
 p.conditional_caption_small {
     font-size: 1em;
 }
-
+p.conditional_caption_med {
+    font-size: 1.5em;
+}
 div.caption {
     width: 96%;
     margin-left: 2%;
@@ -52,35 +55,6 @@ div.caption {
 }
 .two {
     order: 2;
-}
-@media only screen and (min-width: 800px) {
-    img.tree_img {
-        width: calc(100% / 3);
-    }
-    div.center_conditional {
-        flex-direction: row;
-        text-align: center;
-        justify-content: center;
-    }
-    div.caption {
-        margin-left: 5%;
-        margin-right: 7%;
-    }
-    p.conditional_caption {
-        font-size: 2em;
-    }
-    p.conditional_caption_small {
-        font-size: calc(1.5em * 10%);
-    }
-    p.conditional_product_title {
-        font-size: calc(2em * 10%);
-    }
-    .one {
-        order: 0;
-    }
-    .two {
-        order: 0;
-    }
 }
 svg.seperator {
     width: 100%;
@@ -137,15 +111,17 @@ nav {
         0 4px 6px -1px rgba(0, 0, 0, 0.1),
         0 2px 4px -2px rgba(0, 0, 0, 0.08);
     z-index: 9999;
+    align-items: center;
+    height: 5vh;
 }
 .nav_button {
     background-color: inherit;
     border: none;
     cursor: pointer;
-    padding-top: 1vh;
-    padding-bottom: 1vh;
-    gap: 2%;
     height: 100%;
+    margin-left: 2.5%;
+    margin-right: 2.5%;
+    font-size: 1.7em;
     transition: background-color 0.3s ease-in-out;
     color: light-dark(rgb(5, 28, 0), rgb(215, 255, 216));
 }
@@ -155,4 +131,47 @@ nav {
 .product_title {
     font-size: large;
     text-align: center;
+}
+
+
+@media only screen and (min-width: 800px) {
+    img.tree_img {
+        width: calc(100% / 3);
+    }
+    div.center_conditional {
+        flex-direction: row;
+        text-align: center;
+        justify-content: center;
+    }
+    div.caption {
+        margin-left: 5%;
+        margin-right: 7%;
+    }
+    p.conditional_caption {
+        font-size: 2em;
+    }
+    p.conditional_caption_small {
+        font-size: calc(1.5em * 10%);
+    }
+    p.conditional_product_title {
+        font-size: calc(2em * 10%);
+    }
+    p.conditional_caption_med {
+        font-size: calc(2em * 10%);
+    }
+    .one {
+        order: 0;
+    }
+    .two {
+        order: 0;
+    }
+    h1 {
+        font-size: 500%;
+    }
+    .nav_button {
+        font-size: 2.5em;
+    }
+    .nav_bar {
+        height: 6.2vh;
+    }
 }
