@@ -6,8 +6,12 @@ body {
     background-color: light-dark(rgb(239, 255, 237), rgb(0, 29, 0));
 }
 .center {
-    display:flex;
+    display: flex;
     align-items: top;
+}
+.center_spaced {
+    display: flex;
+    align-content: space-around;
 }
 h1 {
     margin-top: 5vh;
@@ -23,13 +27,18 @@ div.tree_img {
 }
 img.tree_img {
     width: calc(100% - 4%);
-    
 }
 div.center_conditional {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8%;
+}
+div.center_conditional_with_table {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3%;
 }
 p.conditional_caption {
     font-size: 1.5em;
@@ -91,7 +100,7 @@ line.seperator {
     opacity: 1;
     transform: translateX(0);
 }
-p.caption {
+p.caption, p.caption_with_table {
     text-align: center;
 }
 
@@ -132,23 +141,44 @@ nav {
     font-size: large;
     text-align: center;
 }
-
-
+p.caption_with_table {
+    width: 100%;
+}
+div.caption_with_table {
+    width: 96%;
+    margin-left: 2%;
+    margin-right: 2%;
+    position: relative;
+    z-index: 10;
+}
+table {
+    margin-left: 2%;
+    margin-right: 2%;
+    width: 94%;
+    border-collapse: separate;
+    font-size: calc(1em * 10%);
+}
+.three {
+    order: 3;
+}
 @media only screen and (min-width: 800px) {
     img.tree_img {
         width: calc(100% / 3);
     }
-    div.center_conditional {
+    div.center_conditional, div.center_conditional_with_table {
         flex-direction: row;
         text-align: center;
         justify-content: center;
     }
     div.caption {
-        margin-left: 5%;
-        margin-right: 7%;
+        margin-left: 0.5%;
+        margin-right: 2%;
     }
     p.conditional_caption {
         font-size: 2em;
+    }
+    p.caption_with_table {
+        width: 70%;
     }
     p.conditional_caption_small {
         font-size: calc(1.5em * 10%);
@@ -165,6 +195,9 @@ nav {
     .two {
         order: 0;
     }
+    .conditional_three {
+        order: 3;
+    }
     h1 {
         font-size: 500%;
     }
@@ -173,5 +206,10 @@ nav {
     }
     .nav_bar {
         height: 6.2vh;
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 }
