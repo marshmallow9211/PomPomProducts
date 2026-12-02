@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html style="overflow-x: hidden;">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,8 +11,9 @@
         <link rel="preload" as="image" href="../images/snowman.jpeg">
         <title>Products</title>
         <script src="../scroll_content.js"></script>
+        <script src="table.js"></script>
     </head>
-    <body>
+    <body style="overflow-x: hidden;">
         <nav>
             <div class="nav_bar">
                 <a href="../"><button class="nav_button">
@@ -23,15 +24,41 @@
                 </button></a>
             </div>
         </nav>
+        <div style="height: 2vh;"></div>
         <h1>Our Products</h1>
-        <br>
+        <div style="height: 2vh;"></div>
+        <div class="seperator">
+            <svg width="3000" height="2" class="seperator">
+                <line x1="0" y1="0" x2="3000" y2="0" class="seperator"/>
+            </svg>
+        </div>
         
-        <br>
         <div class="center_conditional">
             <img src="../images/brussel_sprout.jpg" width="40%" class="tree_img one reveal_from_left">
-            <div class="caption reveal_from_right two">
-                <p class="conditional_product_title">Handcrafted Pom Pom Brussel Sprouts</p>
-                <p class="conditional_caption_small">The no. 1 best seller was the brainchild of Shanet and Rob after discovering a pom-pom kit maker down the back of their sofa! What started off as an afternoon curiosity quickly spiralled into knitted green vegetables… the rest is history!</p>
+            <div class="wrapper three">
+                <div class="caption reveal_from_right two">
+                    <p class="conditional_product_title">Handcrafted Pom Pom Brussel Sprouts</p>
+                    <p class="conditional_caption_small">The no. 1 best seller was the brainchild of Shanet and Rob after discovering a pom-pom kit maker down the back of their sofa! What started off as an afternoon curiosity quickly spiralled into knitted green vegetables… the rest is history!</p>
+                </div>
+                <br>
+                <div>
+                    <table class="three reveal_from_right">
+                        <tr>
+                            <th style="text-align: right; width: auto;">Size</th>
+                            <td style="text-align: center; width: auto;">Small</td>
+                            <td style="text-align: center; width: auto;">Medium</td>
+                            <td style="text-align: center; width: auto;">Large</td>
+                            <td style="text-align: center; width: auto;">X-Large</td>
+                        </tr>
+                        <tr>
+                            <th style="text-align: right; width: auto;">Suggested Donation</th>
+                            <td style="text-align: center; width: auto;">£3</td>
+                            <td style="text-align: center; width: auto;">£4</td>
+                            <td style="text-align: center; width: auto;">£5</td>
+                            <td style="text-align: center; width: auto;">£6</td>
+                        </tr>
+                    </table>
+                </div>
             </div>
         </div>
         <div class="seperator">
@@ -40,11 +67,21 @@
             </svg>
         </div>
         <div class="center_conditional">
-            <div class="caption reveal_from_left two">
-                <p class="conditional_product_title">Handcrafted Pom Pom Christmas Puddings</p>
-                <p class="conditional_caption_small">The Christmas pudding became an ode to Poundland as the distinct shimmery berry was purchased from the budget shop on the day it went into administration. The design also helped Daft Crafts after overwhelming demand saw their stocks of googley eyes run out due to people’s insatiable appetite to be stared at by small, knitted sprouts.</p>
+            <div class="wrapper one">
+                <div class="caption reveal_from_left two">
+                    <p class="conditional_product_title">Handcrafted Pom Pom Christmas Puddings</p>
+                    <p class="conditional_caption_small">The Christmas pudding became an ode to Poundland as the distinct shimmery berry was purchased from the budget shop on the day it went into administration. The design also helped Daft Crafts after overwhelming demand saw their stocks of googley eyes run out due to people’s insatiable appetite to be stared at by small, knitted sprouts.</p>
+                </div>
+                <div class="reveal_from_left two">
+                    <table>
+                        <tr>
+                            <th>Price</th>
+                            <td>£4</td>
+                        </tr>
+                    </table>
+                </div>
             </div>
-            <img src="../images/christmas_pudding.jpg" width="40%" class="tree_img reveal_from_right one">
+            <img src="../images/christmas_pudding.jpg" width="40%" class="tree_img reveal_from_right conditional_three">
         </div>
         <div class="seperator">
             <svg width="3000" height="2" class="seperator">
@@ -53,10 +90,20 @@
         </div>
         <div class="center_conditional">
             <img src="../images/snowman.jpeg" width="40%" class="tree_img reveal_from_left one">
-            <div class="caption reveal_from_right two">
-                <p class="conditional_product_title">Handcrafted Snow Peeps&trade;</p>
-                <p class="conditional_caption_small">Melt your heart with this cool collection of snow peeps. With cashmere equivalent scarves, they know how to style a room and will elevate your Christmas by design. With all the traditional features of a typical snowman but with more sparkle and better taste in music.</p>
-            </div>
+            <div class="wrapper one">
+                <div class="caption reveal_from_right two">
+                    <p class="conditional_product_title">Handcrafted Snow Peeps&trade;</p>
+                    <p class="conditional_caption_small">Melt your heart with this cool collection of snow peeps. With cashmere equivalent scarves, they know how to style a room and will elevate your Christmas by design. With all the traditional features of a typical snowman but with more sparkle and better taste in music.</p>
+                </div>
+                <div class="reveal_from_right two">
+                        <table>
+                            <tr>
+                                <th>Price</th>
+                                <td>£4</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
         </div>
         <div class="seperator">
             <svg width="3000" height="2" class="seperator">
@@ -64,11 +111,21 @@
             </svg>
         </div>
         <div class="center_conditional">
-            <div class="caption reveal_from_left two">
-                <p class="conditional_product_title">Handcrafted Christmas Cards</p>
-                <p class="conditional_caption_small">Shanet took inspiration from some well-worn festive place mats. Not wanting to discard them, they quickly became the centre piece for this classic, sophisticated design. Originally planning a set of cards, it was agreed after extensive market profiling that no other card this season could improve on the perfection seen here.</p>
+            <div class="wrapper one">
+                <div class="caption reveal_from_left two">
+                    <p class="conditional_product_title">Handcrafted Christmas Cards</p>
+                    <p class="conditional_caption_small">Shanet took inspiration from some well-worn festive place mats. Not wanting to discard them, they quickly became the centre piece for this classic, sophisticated design. Originally planning a set of cards, it was agreed after extensive market profiling that no other card this season could improve on the perfection seen here.</p>
+                </div>
+                <div class="reveal_from_left two">
+                    <table>
+                        <tr>
+                            <th>Price</th>
+                            <td>£2.50 each, <b>3 for £6</b></td>
+                        </tr>
+                    </table>
+                </div>
             </div>
-            <img src="../images/christmas_card.jpg" width="40%" class="tree_img reveal_from_right one">
+            <img src="../images/christmas_card.jpg" width="40%" class="tree_img reveal_from_right conditional_three">
         </div>
     </body>
 </html>
