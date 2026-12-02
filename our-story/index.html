@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html style="overflow-x: hidden;">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../style.css">
-        <link rel="icon" type="image/x-icon" href="../images/icon.png">
+        <title>Home</title>
         <link rel="preload" as="image" href="../images/brussel_sprout.jpg">
-        <link rel="prefetch" href="images/christmas_card.jpg">
-        <link rel="prefetch" href="images/christmas_pudding.jpg">
-        <link rel="prefetch" href="images/snowman.jpeg">
-        <title>Our Story</title>
+        <link rel="prefetch" href="../images/christmas_card.jpg">
+        <link rel="prefetch" href="../images/christmas_pudding.jpg">
+        <link rel="prefetch" href="../images/snowman.jpeg">
+        <link rel="icon" type="image/x-icon" href="../images/icon.png">
     </head>
-    <body>
+    <body style="overflow-x: hidden;">
         <nav>
             <div class="nav_bar">
-                <a href="../"><button class="nav_button">
+                <a href="../home/"><button class="nav_button">
                     Home
                 </button></a>
                 <a href="../products/"><button class="nav_button">
@@ -22,14 +22,42 @@
                 </button></a>
             </div>
         </nav>
-        <h1>Our story</h1>
-        <br>
-        <div class="center">
-            <img src="../images/brussel_sprout.jpg" width="40%" class="tree_img">
-            <p class="caption">lorum ipsum latin rubbish</p>
+        <div style="height: 2vh;"></div>
+        <h1>Our Story</h1>
+        <div style="height: 2vh;"></div>
+        <div class="seperator">
+            <svg width="3000" height="2" class="seperator">
+                <line x1="0" y1="0" x2="3000" y2="0" class="seperator"/>
+            </svg>
         </div>
-        <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-        
-        
+        <div class="center_conditional">
+            <img src="../images/brussel_sprout.jpg" width="40%" class="tree_img one reveal_from_left">
+            <div class="caption reveal_from_right two">
+                <p class="conditional_caption_med">It all started at West Norwood Feast, where communities gather monthly for a food and arts market. Shanet & Rob, two budding volunteers, had both recently moved to the area and their eyes met over bunting and waste bin bags, where they discovered their shared love of 90's music and doing good deeds.</p>
+            </div>
+        </div>
+        <div class="seperator">
+            <svg width="3000" height="2" class="seperator">
+                <line x1="0" y1="0" x2="3000" y2="0" class="seperator"/>
+            </svg>
+        </div>
+        <div class="center_conditional">
+            <div class="caption reveal_from_left two">
+                <p class="conditional_caption_med">Fast forward several years and the two - now happily living together - dreamt of one day running their own Feast stall. Here the Daft Crafts business was founded, dipping their toes into Christmas goods for charity.</p>
+            </div>
+            <img src="../images/christmas_pudding.jpg" width="40%" class="tree_img reveal_from_right one">
+        </div>
+        <div class="seperator">
+            <svg width="3000" height="2" class="seperator">
+                <line x1="0" y1="0" x2="3000" y2="0" class="seperator"/>
+            </svg>
+        </div>
+        <div class="center_conditional">
+            <img src="../images/snowman.jpeg" width="40%" class="tree_img reveal_from_left one">
+            <div class="caption reveal_from_right two">
+                <p class="conditional_caption_med">One day Shanet hopes to move into all the crafting as long as Rob can keep her supplies of glue, wool and googly eyes.</p>
+            </div>
+        </div>
     </body>
+    <script src="../scroll_content.js"></script>
 </html>
