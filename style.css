@@ -14,7 +14,7 @@ body {
     align-content: space-around;
 }
 h1 {
-    margin-top: 5vh;
+    margin-top: calc(var(--nav-height, 0px) + 24px);
     color: light-dark(rgb(9, 47, 0), rgb(108, 255, 110));
     text-align: center;
     font-size: 400%;
@@ -26,6 +26,21 @@ div.tree_img {
     z-index: 10;
 }
 img.tree_img {
+    width: calc(100% - 4%);
+}
+.full_height {
+    height: 100%;
+    aspect-ratio: 1;
+}
+.full_width {
+    width: 100%;
+    aspect-ratio: 1;
+}
+.full_width_height {
+    width: 100%;
+    aspect-ratio: 1;
+}
+.prediction {
     width: calc(100% - 4%);
 }
 div.center_conditional {
@@ -107,7 +122,7 @@ p.caption, p.caption_with_table {
 nav {
     text-align: center;
     margin-top: 0%;
-    margin-bottom: 2%;
+    margin-bottom: 25%;
     position: fixed;
     top: 0px;
     left: 0px;
@@ -121,15 +136,19 @@ nav {
         0 2px 4px -2px rgba(0, 0, 0, 0.08);
     z-index: 9999;
     align-items: center;
-    height: 5vh;
+    height: 100%;
 }
 .nav_button {
     background-color: inherit;
     border: none;
     cursor: pointer;
     height: 100%;
-    margin-left: 2.5%;
-    margin-right: 2.5%;
+    margin-left: 2.5vw;
+    margin-right: 2.5vw;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0.8vh;
+    padding-bottom: 0.8vh;
     font-size: 1.7em;
     transition: background-color 0.3s ease-in-out;
     color: light-dark(rgb(5, 28, 0), rgb(215, 255, 216));
@@ -161,9 +180,77 @@ table {
 .three {
     order: 3;
 }
+div.color_selection {
+    width: 60%;
+    height: 100%;
+    margin-right: 2%;
+}
+.first_color {
+    margin-top: 5%;
+}
+input[type=radio] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid #ccc;
+    margin-right: 8px;
+}
+#red {
+    background-color: red;
+}
+#orange {
+    background-color: rgb(255, 145, 0);
+}
+#yellow {
+    background-color: rgb(255, 230, 0);
+}
+#lime {
+    background-color: lime;
+}
+#green {
+    background-color: green;
+}
+#aqua {
+    background-color: aqua;
+}
+#blue {
+    background-color: blue;
+}
+#purple {
+    background-color: purple;
+}
+#pink {
+    background-color: rgb(255, 122, 226);
+}
+input[type=radio]:checked {
+    border-color: rgb(0, 132, 255);
+    transition: 0.2s;
+}
+.colors_with_picture {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    height: fit-content;
+    margin-left: 3vw;
+}
+/* Tiny Screens */
+@media only screen and (max-width: 400px) {
+    h1 {
+        font-size: 230%;
+    }
+}
+/* Computer Layout */
 @media only screen and (min-width: 800px) {
     img.tree_img {
         width: calc(100% / 3);
+    }
+    .prediction {
+        height: 100%;
+        aspect-ratio: 1;
     }
     div.center_conditional, div.center_conditional_with_table {
         flex-direction: row;
@@ -204,12 +291,26 @@ table {
     .nav_button {
         font-size: 2.5em;
     }
-    .nav_bar {
-        height: 6.2vh;
-    }
     .wrapper {
         display: flex;
         flex-direction: column;
         justify-content: center;
+    }
+    #colors_container {
+        width: 100vw;
+    }
+    input[type="radio"] {
+        height: 3vw;
+        width: 3vw;
+    }
+    .full_width_height {
+        height: 100%;
+        aspect-ratio: 1;
+    }
+    .colors_with_picture {
+        gap: 0%;
+    }
+    .first_color {
+        margin-top: 0;
     }
 }
