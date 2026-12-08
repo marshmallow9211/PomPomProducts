@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html style="overflow-x: hidden;">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../style.css">
+        <title>Create</title>
+        <link rel="preload" as="image" href="../images/brussel_sprout.jpg">
+        <link rel="prefetch" href="../images/christmas_card.jpg">
+        <link rel="prefetch" href="../images/christmas_pudding.jpg">
+        <link rel="prefetch" href="../images/snowman.jpeg">
+        <link rel="icon" type="image/x-icon" href="../images/icon.png">
+    </head>
+    <body style="overflow-x: hidden;">
+        <nav>
+            <div class="nav_bar" id="nav">
+                <a href="../"><button class="nav_button">
+                    Home
+                </button></a>
+                <a href="../products/"><button class="nav_button">
+                    Products
+                </button></a>
+                <a href="../our-story/"><button class="nav_button">
+                    Our Story
+                </button></a>
+            </div>
+        </nav>
+        <h1>Create your dream Pom Pom</h1>
+        <div class="center_conditional colors_with_picture">
+            <div class="prediction">
+                <img src="../images/brussel_sprout.jpg" width="600" class="full_width_height">
+            </div>
+            <div id="colors_container">
+            </div>
+        </div>
+    </body>
+    <script src="../scroll_content.js"></script>
+    <script src="../nav_height.js"></script>
+    <script>
+        const placeNum = {
+            "1": "first",
+            "2": "second",
+            "3": "third",
+            "4": "fourth"
+        }
+        let colorAmount = 1;
+        function updateChosen(group) {
+            const radios = document.querySelectorAll(`input[name="${group}"]`);
+            if (typeof(Storage) != undefined) {
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        localStorage.setItem(group, getSelectedRadio(group).id);
+                    });
+                });
+                if (localStorage.getItem(group) === undefined) {
+                    localStorage.setItem(group, getSelectedRadio(group).id);
+                }
+                loadSelectedRadio(group);
+            };
+        }
+        function loadSelectedRadio(storage) {
+            const color = localStorage.getItem(storage);
+            for (const col of document.getElementsByName(storage)) {
+                if (col.id === color) {
+                    col.checked = true;
+                    break;
+                }
+            }
+        }
+        function getSelectedRadio(name) {
+            const radioButtons = document.getElementsByName(name);
+            for (let i = 0; i < radioButtons.length; i++) {
+                if (radioButtons[i].checked) {
+                    return radioButtons[i];
+                    break;
+                }
+            }
+        }
+        function setColorAmount(amount) {
+            colorAmount = amount;
+            let finalHTML = '';
+            for(let i = 1; i <= amount; i++) {
+                finalHTML += `
+                    <div style="width: 100%;">
+                        <h5${(i===1) ? ' class="first_color"' : ''}>Choose your ${placeNum[`${i}`]} colour:</h5>
+                        <div class="color_selection" style="width: 100%;">
+                            <input type="radio" id="red" class="colors" name="color${i}" checked="true">
+                            <input type="radio" id="orange" class="colors" name="color${i}">
+                            <input type="radio" id="yellow" class="colors" name="color${i}">
+                            <input type="radio" id="lime" class="colors" name="color${i}">
+                            <input type="radio" id="green" class="colors" name="color${i}">
+                            <input type="radio" id="aqua" class="colors" name="color${i}">
+                            <input type="radio" id="blue" class="colors" name="color${i}">
+                            <input type="radio" id="purple" class="colors" name="color${i}">
+                            <input type="radio" id="pink" class="colors" name="color${i}">
+                        </div>
+                    </div>
+                `
+            }
+            document.getElementById('colors_container').innerHTML = finalHTML + `
+                <div>
+                    <input type="checkbox" id="eyes">
+                    <label for="eyes">Add googly eyes?</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="string">
+                    <label for="string">Add hanging string?</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="crown">
+                    <label for="crown">Add crown?</label>
+                </div>
+            `;
+            for(let i = 1; i <= amount; i++) {
+                updateChosen(`color${i}`);
+            }
+
+        }
+        setColorAmount(4);
+    </script>
+</html>
